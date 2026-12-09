@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markaz CRM</title>
+<meta name="claude:search" content="A company CRM and HR system for Pakistani businesses. Track company revenue and invoices, manage employees, daily attendance, leave, monthly payroll with tax and EOBI, and sales leads. Emerald green dashboard with light and dark mode, similar to an HRMS or small-business ERP.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--p:#0B6E4F;--s:#14919B;--a:#E0A526;--bg:#F6F8F7;--c:#fff;--t:#1B2B27;--m:#5d7069;--b:#dfe7e4;--ok:#1E9E5A;--wa:#F2A93B;--er:#D64545;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1A17;--c:#16231F;--t:#E6EFEC;--m:#93a8a1;--b:#243630;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0F1A17;--c:#16231F;--t:#E6EFEC;--m:#93a8a1;--b:#243630;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--t);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{background:var(--p);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:19px;margin:4px 10px 18px}nav h1 small{display:block;font-weight:400;opacity:.7;font-size:12px}
+nav a{display:block;padding:9px 12px;border-radius:10px;color:#e6f3ee;cursor:pointer;margin-bottom:2px}
+nav a.on,nav a:hover{background:rgba(255,255,255,.16)}
+main{padding:22px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+h2{margin:0;font-size:22px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat b{display:block;font-size:26px;color:var(--p)}.stat span{color:var(--m);font-size:13px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn.g{background:transparent;color:var(--t);border:1px solid var(--b)}.btn.a{background:var(--a);color:#222}.btn.r{background:var(--er)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input,select{background:var(--c);border:1px solid var(--b);border-radius:9px;padding:8px 10px;width:100%}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:12px;color:var(--m);display:block;margin-bottom:3px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--b);font-size:14px}th{color:var(--m);font-weight:500}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;background:var(--b)}
+.P{background:#1E9E5A22;color:var(--ok)}.A{background:#D6454522;color:var(--er)}.L{background:#F2A93B33;color:#a86d00}.V{background:#3B82F622;color:#3B82F6}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.col{background:var(--bg);border-radius:12px;padding:10px;min-height:120px}.col h4{margin:0 0 8px;font-size:13px;color:var(--m)}
+.deal{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:9px;margin-bottom:8px;font-size:13px}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--p);background-image:repeating-conic-gradient(from 45deg at 50% 50%,#0000 0 25%,#ffffff0d 0 50%);background-size:46px 46px;padding:16px}
+#login .card{width:min(380px,100%);padding:26px}
+.err{color:var(--er);font-size:13px;min-height:18px}
+.mob{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;display:flex;overflow-x:auto;z-index:5;padding:6px;gap:4px}nav h1{display:none}nav a{white-space:nowrap;margin:0;font-size:13px}main{padding:14px 14px 80px}}
+nav{background:linear-gradient(180deg,#0B6E4F,#07503A)}.card{box-shadow:0 1px 2px #0b6e4f14,0 6px 18px #0b6e4f0d}tr:hover td{background:#0b6e4f0a}th{position:sticky;top:0;background:var(--c)}.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;font-size:12px;font-weight:600;margin-right:9px;vertical-align:middle}.stat{border-left:4px solid var(--a)}.stat b{font-size:24px}.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}.bar{height:12px;border-radius:6px;background:var(--p)}
+@media print{nav,.top .btn,.noprint{display:none!important}.app{display:block}}
+</style></head><body>
+<div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pkr=n=>'Rs. '+Math.round(n).toLocaleString('en-PK');
+const today=()=>new Date().toISOString().slice(0,10);
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let S,user=null,view='dash',fails=0,lockUntil=0,idle;
+const KEY='markaz_crm_v2';
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!S)S=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function log(a){S.audit.unshift({t:new Date().toLocaleString('en-GB'),u:user?user.name:'-',a});S.audit=S.audit.slice(0,200);save()}
+function seedOld(){
+ const E=(id,n,f,cnic,ph,city,dept,des,basic,type)=>({id,n,f,cnic,ph,city,dept,des,basic,rent:Math.round(basic*.45),med:Math.round(basic*.1),conv:3000,type,join:'2023-0'+(1+id%9)+'-10',bank:'Meezan Bank'});
+ return{emps:[E(1,'Ahmed Raza','Muhammad Raza','35202-1234567-1','0300-1234567','Lahore','Sales','Sales Manager',150000,'Permanent'),
+ E(2,'Ayesha Khan','Imran Khan','42101-7654321-2','0321-7654321','Karachi','HR','HR Executive',95000,'Permanent'),
+ E(3,'Usman Ali','Liaqat Ali','61101-1112223-3','0333-1112223','Islamabad','IT','Developer',180000,'Permanent'),
+ E(4,'Fatima Noor','Noor Ahmed','37405-9998887-4','0345-9998887','Rawalpindi','Finance','Accountant',70000,'Contract'),
+ E(5,'Bilal Hussain','Hussain Shah','17301-5554443-5','0312-5554443','Peshawar','Sales','Sales Executive',55000,'Probation')],
+ att:{},leaves:[{id:1,e:3,type:'Casual',from:today(),days:2,st:'Pending'}],
+ leads:[{id:1,n:'Lahore Textile Mills',v:850000,st:'New'},{id:2,n:'Karachi Traders',v:420000,st:'Contacted'},{id:3,n:'Indus Pharma',v:1200000,st:'Proposal'},{id:4,n:'Pindi Logistics',v:300000,st:'Won'}],
+ cfg:{eobi:370,eobiEr:1550,sess:0.0,fy:'2025-26',
+  slabs:[[0,0,0],[600000,0.01,0],[1200000,0.11,6000],[2200000,0.23,116000],[3200000,0.30,346000],[4100000,0.35,616000]],
+  hol:[['05-02','Kashmir Day'],['23-03','Pakistan Day'],['01-05','Labour Day'],['28-05','Youm-e-Takbeer'],['14-08','Independence Day'],['09-11','Iqbal Day'],['25-12','Quaid-e-Azam Day']]},
+ users:[],audit:[]}}
+const USERS=[{u:'admin',n:'Super Admin',r:'admin',h:null,p:'Admin@123'},{u:'hr',n:'Ayesha Khan',r:'hr',h:null,p:'Hr@12345'},{u:'emp',n:'Usman Ali',r:'employee',h:null,p:'Emp@12345',eid:3}];
+const CAN={admin:['dash','emp','att','leave','pay','crm','fin','set','audit'],hr:['dash','emp','att','leave','pay','crm','fin','set'],employee:['dash','att','leave']};
+const NAMES={fin:'Revenue & Invoices',dash:'Dashboard',emp:'Employees',att:'Attendance',leave:'Leave',pay:'Payroll',crm:'Clients & Sales',set:'Settings',audit:'Audit log'};
+function tax(g){const a=g*12,sl=S.cfg.slabs;let r=0;for(const[l,rate,fix]of sl)if(a>l)r=fix+(a-l)*rate;return r/12}
+function pay(e){const g=e.basic+e.rent+e.med+e.conv,m=(today().slice(0,7)),ab=Object.entries(S.att).filter(([d,v])=>d.startsWith(m)&&v[e.id]==='A').length,ded=g/30*ab,t=tax(g-ded),eo=S.cfg.eobi;return{g,ab,ded,t,eo,net:g-ded-t-eo}}
+function hash(s){return sha(s)}
+async function init(){load();for(const u of USERS)u.h=await sha(u.p);draw()}
+function draw(){$('#root').innerHTML=user?shell():loginUI();if(user)bind()}
+function loginUI(){return`<div id=login><form class=card onsubmit="return false"><h2 style="color:var(--p)">Markaz CRM</h2><p style="color:var(--m);margin-top:2px">Company HR, payroll and sales in one place</p>
+<label for=u>Username</label><input id=u autocomplete=username><div style="height:8px"></div><label for=pw>Password</label><input id=pw type=password autocomplete=current-password>
+<div class=err id=er></div><button class=btn style="width:100%" id=go>Sign in</button>
+<p style="font-size:12px;color:var(--m)">Demo logins: admin / Admin@123, hr / Hr@12345, emp / Emp@12345</p></form></div>`}
+async function doLogin(){if(Date.now()<lockUntil){$('#er').textContent='Account locked. Try again in a few minutes.';return}
+ const h=await sha($('#pw').value),u=USERS.find(x=>x.u===$('#u').value.trim()&&x.h===h);
+ if(!u){fails++;if(fails>=5){lockUntil=Date.now()+300000;fails=0}$('#er').textContent='Wrong username or password.';return}
+ fails=0;user=u;view='dash';log('Signed in');arm();draw()}
+function arm(){clearTimeout(idle);idle=setTimeout(()=>{if(user){user=null;draw()}},900000)}
+['click','keydown'].forEach(e=>addEventListener(e,()=>user&&arm()));
+function shell(){const ok=CAN[user.r];
+ return`<div class=app><nav><h1>Markaz CRM<small>${esc(user.name)} (${esc(user.r)})</small></h1>${ok.map(k=>`<a tabindex=0 role=button class="${k===view?'on':''}" data-v=${k}>${NAMES[k]}</a>`).join('')}<a id=th tabindex=0>Light / Dark</a><a id=lo tabindex=0>Sign out</a></nav><main>${page()}</main></div>`}
+function bind(){document.querySelectorAll('[data-v]').forEach(a=>a.onclick=a.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;view=a.dataset.v;draw()});
+ $('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches))?'light':'dark'};
+ $('#lo').onclick=()=>{log('Signed out');user=null;draw()}}
+const hd=(t,x='')=>`<div class=top><h2>${t}</h2><div>${x}</div></div>`;
+function page(){if(!CAN[user.r].includes(view))return'<p>No access.</p>';return({dash,emp,att,leave,pay:payP,crm,fin,set,audit})[view]()}
+function dashOld(){const d=S.att[today()]||{},v=Object.values(d),pr=v.filter(x=>x==='P').length,ab=v.filter(x=>x==='A').length;
+ const cost=S.emps.reduce((s,e)=>s+pay(e).g,0),dep={};S.emps.forEach(e=>dep[e.dept]=(dep[e.dept]||0)+1);
+ const mx=Math.max(...Object.values(dep));
+ const st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
+ const sal=user.r!=='employee';
+ return hd('Dashboard')+`<div class=grid>${st(S.emps.length,'Employees')}${st(pr,'Present today')}${st(ab,'Absent today')}${st(S.leaves.filter(l=>l.st==='Pending').length,'Pending leave requests')}${sal?st(pkr(cost),'Monthly gross payroll'):''}${st(S.leads.filter(l=>l.st!=='Won').length,'Open deals')}</div>
+ <div class=card><b>Headcount by department</b>${Object.entries(dep).map(([k,n])=>`<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="width:80px;font-size:13px">${esc(k)}</span><div style="background:var(--p);height:14px;border-radius:7px;width:${n/mx*60}%"></div>${n}</div>`).join('')}</div>
+ <div class=card><b>Public holidays</b><p style="color:var(--m);margin:6px 0 0">${S.cfg.hol.map(h=>esc(h[0]+' '+h[1])).join(' &middot; ')}</p></div>`}
+const cnicOk=c=>/^\d{5}-\d{7}-\d$/.test(c),phOk=p=>/^(03\d{2}-\d{7}|\+92 ?3\d{2} ?\d{7})$/.test(p);
+function emp(){const mine=user.r==='employee';
+ return hd('Employees',mine?'':'<button class=btn onclick="addE()">Add employee</button>')+`<div id=fm></div><div class="card tw"><table><tr><th>Name<th>CNIC<th>Phone<th>City<th>Department<th>Type</tr>${S.emps.filter(e=>!mine||e.id===user.eid).map(e=>`<tr><td>${esc(e.n)}<br><small style="color:var(--m)">${esc(e.des)}</small><td>${esc(e.cnic.slice(0,6)+'*******-'+e.cnic.slice(-1))}<td>${esc(e.ph)}<td>${esc(e.city)}<td>${esc(e.dept)}<td><span class=tag>${esc(e.type)}</span></tr>`).join('')}</table></div>`}
+window.addE=()=>{$('#fm').innerHTML=`<div class=card><div class=f>${[['n','Full name'],['f',"Father's name"],['cnic','CNIC (xxxxx-xxxxxxx-x)'],['ph','Phone (03XX-XXXXXXX)'],['city','City'],['dept','Department'],['des','Designation'],['basic','Basic salary (PKR)']].map(([k,l])=>`<div><label for=n_${k}>${l}</label><input id=n_${k}></div>`).join('')}<div><label for=n_type>Type</label><select id=n_type><option>Permanent<option>Contract<option>Probation<option>Intern<option>Daily-wage</select></div></div><div class=err id=ee></div><button class=btn onclick="saveE()">Save employee</button></div>`}
+window.saveE=()=>{const g=k=>$('#n_'+k).value.trim(),b=+g('basic');
+ if(!g('n')||!cnicOk(g('cnic'))||!phOk(g('ph'))||!(b>0)){$('#ee').textContent='Check name, CNIC format 12345-1234567-1, phone format 0300-1234567, and basic salary.';return}
+ S.emps.push({id:Date.now(),n:g('n'),f:g('f'),cnic:g('cnic'),ph:g('ph'),city:g('city'),dept:g('dept')||'General',des:g('des'),basic:b,rent:Math.round(b*.45),med:Math.round(b*.1),conv:3000,type:$('#n_type').value,join:today(),bank:''});log('Added employee '+g('n'));draw()}
+function att(){const d=S.att[today()]||{},mine=user.r==='employee',list=S.emps.filter(e=>!mine||e.id===user.eid);
+ return hd('Attendance','<span class=tag>'+new Date().toLocaleDateString('en-GB')+'</span>')+`<div class="card tw"><table><tr><th>Employee<th>Today<th class=noprint>Mark</tr>${list.map(e=>`<tr><td>${esc(e.n)}<td>${d[e.id]?`<span class="tag ${d[e.id]}">${{P:'Present',A:'Absent',L:'Late',V:'On leave'}[d[e.id]]}</span>`:'-'}<td class=noprint>${(mine?'P':'PLAV').split('').map(s=>`<button class="btn g" onclick="mk(${e.id},'${s}')">${{P:mine?'Check in':'Present',L:'Late',A:'Absent',V:'Leave'}[s]}</button>`).join(' ')}</tr>`).join('')}</table></div>`}
+window.mk=(id,s)=>{(S.att[today()]=S.att[today()]||{})[id]=s;log('Attendance '+s+' for #'+id);draw()}
+function leave(){const mine=user.r==='employee',L=S.leaves.filter(l=>!mine||l.e===user.eid),nm=id=>(S.emps.find(e=>e.id===id)||{}).n;
+ return hd('Leave','<button class=btn onclick="reqL()">Request leave</button>')+`<div id=fm></div><div class="card tw"><table><tr><th>Employee<th>Type<th>From<th>Days<th>Status<th></tr>${L.map(l=>`<tr><td>${esc(nm(l.e))}<td>${esc(l.type)}<td>${esc(l.from)}<td>${l.days}<td><span class="tag ${l.st==='Approved'?'P':l.st==='Rejected'?'A':'L'}">${l.st}</span><td>${!mine&&l.st==='Pending'?`<button class=btn onclick="ap(${l.id},'Approved')">Approve</button> <button class="btn r" onclick="ap(${l.id},'Rejected')">Reject</button>`:''}</tr>`).join('')}</table></div>`}
+window.reqL=()=>{$('#fm').innerHTML=`<div class=card><div class=f><div><label for=lt>Type</label><select id=lt><option>Annual<option>Casual<option>Sick<option>Maternity<option>Paternity<option>Hajj/Umrah<option>Unpaid</select></div><div><label for=lf>From</label><input id=lf type=date value="${today()}"></div><div><label for=ld>Days</label><input id=ld type=number min=1 value=1></div></div><button class=btn onclick="subL()">Submit request</button></div>`}
+window.subL=()=>{const d=+$('#ld').value;if(!(d>0))return;S.leaves.push({id:Date.now(),e:user.eid||S.emps[0].id,type:$('#lt').value,from:$('#lf').value,days:d,st:'Pending'});log('Leave requested');draw()}
+window.ap=(id,s)=>{S.leaves.find(l=>l.id===id).st=s;log('Leave '+s);draw()}
+function payP(){const rows=S.emps.map(e=>({e,p:pay(e)})),T=rows.reduce((s,r)=>s+r.p.net,0);
+ return hd('Payroll '+new Date().toLocaleString('en-GB',{month:'long',year:'numeric'}),'<button class="btn g" onclick="print()">Print</button> <button class=btn onclick="csv()">Bank sheet (CSV)</button>')+`<div class="card tw"><table><tr><th>Employee<th>Gross<th>Absent<th>Income tax<th>EOBI<th>Net pay</tr>${rows.map(({e,p})=>`<tr><td>${esc(e.n)}<td>${pkr(p.g)}<td>${p.ab} d<td>${pkr(p.t)}<td>${pkr(p.eo)}<td><b>${pkr(p.net)}</b></tr>`).join('')}<tr><td><b>Total<td><td><td><td><td><b>${pkr(T)}</b></tr></table></div><p style="color:var(--m);font-size:13px">Tax slabs and EOBI amount come from Settings. Check them against current FBR and EOBI rates before running real payroll.</p>`}
+window.csv=()=>{log('Exported bank sheet');const r=['Name,Bank,CNIC,Net pay'].concat(S.emps.map(e=>[e.n,e.bank,e.cnic,Math.round(pay(e).net)].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='bank-transfer.csv';a.click()}
+const ST=['New','Contacted','Proposal','Won'];
+function crm(){return hd('Clients & Sales','<button class=btn onclick="addL()">Add lead</button>')+`<div id=fm></div><div class=kan>${ST.map(s=>`<div class=col><h4>${s} (${S.leads.filter(l=>l.st===s).length})</h4>${S.leads.filter(l=>l.st===s).map(l=>`<div class=deal><b>${esc(l.n)}</b><br>${pkr(l.v)}<br>${s!=='Won'?`<button class="btn g" style="margin-top:6px;padding:3px 9px" onclick="mv(${l.id})">Move forward</button>`:''}</div>`).join('')}</div>`).join('')}</div>`}
+window.addL=()=>{$('#fm').innerHTML=`<div class=card><div class=f><div><label for=ln>Company</label><input id=ln></div><div><label for=lv>Deal value (PKR)</label><input id=lv type=number></div></div><button class=btn onclick="svL()">Save lead</button></div>`}
+window.svL=()=>{const n=$('#ln').value.trim();if(!n)return;S.leads.push({id:Date.now(),n,v:+$('#lv').value||0,st:'New'});log('Lead added');draw()}
+window.mv=id=>{const l=S.leads.find(x=>x.id===id);l.st=ST[ST.indexOf(l.st)+1];log('Lead moved to '+l.st);draw()}
+function set(){const c=S.cfg;return hd('Settings')+`<div class=card><b>Income tax slabs (annual, FY ${esc(c.fy)})</b><div class=tw><table><tr><th>Above (Rs.)<th>Rate on excess<th>Fixed amount</tr>${c.slabs.map((s,i)=>`<tr>${[0,1,2].map(j=>`<td><input aria-label="slab ${i} ${j}" type=number step=any value="${s[j]}" onchange="cs(${i},${j},this.value)">`).join('')}</tr>`).join('')}</table></div></div>
+<div class=card><b>EOBI (employee, per month)</b><div class=f><input aria-label=EOBI type=number value="${c.eobi}" onchange="S.cfg.eobi=+this.value;save();log('EOBI changed')"></div><p style="color:var(--m);font-size:13px;margin:0">Defaults are placeholders. Update them from the official FBR and EOBI notifications each fiscal year.</p></div>
+<div class=card><b>Holidays (DD-MM)</b><p style="color:var(--m);margin:6px 0 0">Eid and Muharram dates change each year, so add them after the moon sighting announcement.</p><div class=f style="margin-top:8px"><input id=hd placeholder="DD-MM"><input id=hn placeholder="Holiday name"><button class=btn onclick="ah()">Add holiday</button></div></div>`}
+window.cs=(i,j,v)=>{S.cfg.slabs[i][j]=+v;save();log('Tax slab edited')}
+window.ah=()=>{const d=$('#hd').value.trim(),n=$('#hn').value.trim();if(!/^\d\d-\d\d$/.test(d)||!n)return;S.cfg.hol.push([d,n]);log('Holiday added');draw()}
+function audit(){return hd('Audit log')+`<div class="card tw"><table><tr><th>Time<th>User<th>Action</tr>${S.audit.map(a=>`<tr><td>${esc(a.t)}<td>${esc(a.u)}<td>${esc(a.a)}</tr>`).join('')||'<tr><td colspan=3>No activity yet.</tr>'}</table></div>`}
+document.addEventListener('click',e=>{if(e.target.id==='go')doLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!user&&e.target.id==='pw')doLogin()});
+const rnd=(()=>{let s=42;return()=>(s=(s*1664525+1013904223)%4294967296)/4294967296})(),pick=a=>a[Math.floor(rnd()*a.length)],ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const short=n=>n>=1e7?'Rs. '+(n/1e7).toFixed(2)+' Cr':n>=1e5?'Rs. '+(n/1e5).toFixed(1)+' Lakh':pkr(n);
+function seed(){const o=seedOld();
+ const FN=['Ahmed','Ayesha','Usman','Fatima','Bilal','Hira','Hassan','Zainab','Ali','Maryam','Hamza','Sana','Omar','Iqra','Farhan','Nimra','Saad','Mehwish','Kamran','Rabia','Imran','Sadia','Faisal','Amna','Tariq'],LN=['Khan','Raza','Malik','Sheikh','Ahmed','Hussain','Qureshi','Siddiqui','Butt','Chaudhry','Mirza','Baloch','Shah','Abbasi','Ansari'],CT=['Lahore','Karachi','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Sialkot','Hyderabad'],BK=['HBL','UBL','MCB','Meezan Bank','Allied Bank','Bank Alfalah','Faysal Bank','JazzCash','Easypaisa'],TY=['Permanent','Permanent','Permanent','Permanent','Contract','Probation','Intern'],
+ D=[['Sales',['Sales Executive','Sales Manager','Account Manager'],55000,160000],['IT',['Developer','QA Engineer','DevOps Engineer','IT Support'],80000,260000],['HR',['HR Executive','Recruiter','HR Manager'],65000,150000],['Finance',['Accountant','Finance Analyst','Finance Manager'],70000,190000],['Operations',['Operations Officer','Supervisor','Logistics Lead'],50000,140000],['Marketing',['Designer','Content Writer','Marketing Manager'],60000,170000],['Support',['Support Agent','Team Lead'],40000,90000]];
+ o.emps=[];for(let i=1;i<=100;i++){const d=pick(D),b=Math.round(ri(d[2],d[3])/500)*500,l=pick(LN);
+  o.emps.push({id:i,n:pick(FN)+' '+l,f:pick(['Muhammad','Abdul','Ghulam','Aslam','Rashid'])+' '+l,cnic:ri(10000,89999)+'-'+ri(1000000,9999999)+'-'+ri(1,9),ph:'03'+ri(0,4)+ri(0,9)+'-'+ri(1000000,9999999),city:pick(CT),dept:d[0],des:pick(d[1]),basic:b,rent:Math.round(b*.45),med:Math.round(b*.1),conv:3000,type:pick(TY),join:(2019+ri(0,7))+'-0'+ri(1,9)+'-1'+ri(0,9),bank:pick(BK)})}
+ o.emps[0].n='Ahmed Raza';o.emps[1].n='Ayesha Khan';o.emps[2].n='Usman Ali';
+ const dd={};o.emps.forEach(e=>{const x=rnd();dd[e.id]=x<.82?'P':x<.9?'L':x<.95?'A':'V'});o.att={[today()]:dd};
+ o.leaves=[];for(let i=0;i<8;i++)o.leaves.push({id:i+1,e:ri(1,100),type:pick(['Annual','Casual','Sick','Hajj/Umrah']),from:today(),days:ri(1,5),st:'Pending'});
+ o.leads=[];for(let i=0;i<30;i++)o.leads.push({id:i+1,n:pick(['Lahore','Karachi','Indus','Punjab','Sialkot','Faisalabad','Multan','Pindi','Peshawar','Gwadar'])+' '+pick(['Textile Mills','Traders','Pharma','Logistics','Steel','Foods','Builders','Energy','Telecom','Agro']),v:ri(3,250)*100000,st:pick(['New','New','Contacted','Contacted','Proposal','Won'])});
+ const gross=o.emps.reduce((s,e)=>s+e.basic+e.rent+e.med+e.conv,0);
+ o.rev=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((m,i)=>{const r=Math.round(42e6*(1+i*.035)*(.9+rnd()*.22));return{m,r,e:Math.round(gross+r*.42*(.9+rnd()*.2))}});
+ o.inv=[];for(let i=0;i<40;i++){const x=rnd();o.inv.push({id:'INV-2026-'+String(i+1).padStart(3,'0'),c:o.leads[i%30].n,amt:ri(8,220)*100000,st:x<.6?'Paid':x<.85?'Pending':'Overdue',d:'2026-'+String(ri(1,12)).padStart(2,'0')+'-'+String(ri(1,28)).padStart(2,'0')})}
+ o.inv.sort((a,b)=>b.d.localeCompare(a.d));return o}
+function chart(){const R=S.rev,mx=Math.max(...R.map(x=>Math.max(x.r,x.e)))*1.1,w=720,h=220,bw=14;
+ return`<svg viewBox="0 0 ${w} ${h+26}" style="width:100%;height:auto" role=img aria-label="Monthly revenue and expenses">${[0,.5,1].map(f=>`<line x1=70 x2=${w} y1=${h-f*h} y2=${h-f*h} stroke="var(--b)"/><text x=0 y=${h-f*h-4} font-size=10 fill="var(--m)">${short(mx*f)}</text>`).join('')}${R.map((x,i)=>{const cx=76+i*(w-84)/12;return`<rect x=${cx} y=${h-x.r/mx*h} width=${bw} height=${x.r/mx*h} rx=3 fill="var(--p)"/><rect x=${cx+bw+2} y=${h-x.e/mx*h} width=${bw} height=${x.e/mx*h} rx=3 fill="var(--a)"/><text x=${cx+bw} y=${h+16} font-size=11 text-anchor=middle fill="var(--m)">${x.m}</text>`}).join('')}</svg>`}
+function dash(){if(user.r==='employee')return dashOld();
+ const R=S.rev,tr=R.reduce((s,x)=>s+x.r,0),te=R.reduce((s,x)=>s+x.e,0),d=S.att[today()]||{},pr=Object.values(d).filter(x=>x==='P'||x==='L').length,pend=S.inv.filter(i=>i.st!=='Paid').reduce((s,i)=>s+i.amt,0),pl=S.emps.reduce((s,e)=>s+pay(e).g,0);
+ const st=(a,b,c)=>`<div class="card stat"><b>${a}</b><span>${b}</span>${c?`<br><small style="color:var(--ok)">${c}</small>`:''}</div>`,dep={};S.emps.forEach(e=>dep[e.dept]=(dep[e.dept]||0)+1);const mx=Math.max(...Object.values(dep)),top=S.leads.filter(l=>l.st!=='Won').sort((a,b)=>b.v-a.v).slice(0,6);
+ return hd('Dashboard','<span class=tag>Year 2026</span>')+`<div class=grid>${st(short(tr),'Revenue this year')}${st(short(tr-te),'Net profit',((tr-te)/tr*100).toFixed(1)+'% margin')}${st(short(pend),'Receivables pending')}${st(short(pl),'Monthly payroll')}${st(S.emps.length,'Employees')}${st(pr+' / '+S.emps.length,'Present today')}</div>
+<div class=card><b>Revenue vs expenses</b> <small style="color:var(--m)">green is revenue, gold is expenses</small>${chart()}</div>
+<div class=grid style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class=card><b>Headcount by department</b>${Object.entries(dep).map(([k,n])=>`<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="width:84px;font-size:13px">${esc(k)}</span><div class=bar style="width:${n/mx*60}%"></div>${n}</div>`).join('')}</div>
+<div class=card><b>Biggest open deals</b>${top.map(l=>`<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>${esc(l.n)}</span><b>${short(l.v)}</b></div>`).join('')}</div></div>`}
+let fq='All',qE='',pgE=0;
+function fin(){const R=S.rev,tr=R.reduce((s,x)=>s+x.r,0),te=R.reduce((s,x)=>s+x.e,0),sum=s=>S.inv.filter(i=>i.st===s).reduce((a,i)=>a+i.amt,0),L=S.inv.filter(i=>fq==='All'||i.st===fq);
+ const st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
+ return hd('Revenue & Invoices')+`<div class=grid>${st(short(tr),'Total revenue')}${st(short(te),'Total expenses')}${st(short(tr-te),'Net profit')}${st(short(sum('Pending')),'Pending invoices')}${st(short(sum('Overdue')),'Overdue invoices')}</div><div class=card>${chart()}</div>
+<div class=card><div style="max-width:200px;margin-bottom:10px"><label for=fs>Show invoices</label><select id=fs onchange="fq=this.value;draw()">${['All','Paid','Pending','Overdue'].map(x=>`<option${x===fq?' selected':''}>${x}</option>`).join('')}</select></div><div class=tw><table><tr><th>Invoice<th>Client<th>Date<th>Amount<th>Status<th></tr>${L.map(i=>`<tr><td>${esc(i.id)}<td>${esc(i.c)}<td>${esc(i.d)}<td>${pkr(i.amt)}<td><span class="tag ${i.st==='Paid'?'P':i.st==='Overdue'?'A':'L'}">${i.st}</span><td>${i.st!=='Paid'?`<button class=btn onclick="pd('${esc(i.id)}')">Mark paid</button>`:''}</tr>`).join('')}</table></div></div>`}
+window.pd=id=>{S.inv.find(i=>i.id===id).st='Paid';log('Invoice paid '+id);draw()}
+function emp(){const mine=user.r==='employee',adm=!mine;let L=S.emps.filter(e=>(!mine||e.id===user.eid)&&(e.n+e.dept+e.city+e.des).toLowerCase().includes(qE.toLowerCase()));const N=L.length,per=15,pages=Math.max(1,Math.ceil(N/per));pgE=Math.min(pgE,pages-1);L=L.slice(pgE*per,pgE*per+per);
+ return hd('Employees ('+N+')',adm?'<button class=btn onclick="addE()">Add employee</button>':'')+`<div id=fm></div><div class=card><label for=qs>Search</label><input id=qs placeholder="Name, department or city, then press Enter" value="${esc(qE)}" onchange="qE=this.value;pgE=0;draw()"></div><div class="card tw"><table><tr><th>Name<th>CNIC<th>Phone<th>City<th>Department<th>Type${adm?'<th>Basic salary':''}</tr>${L.map(e=>`<tr><td><span class=av>${esc(e.n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>${esc(e.n)}<br><small style="color:var(--m)">${esc(e.des)}</small><td>${esc(e.cnic.slice(0,6)+'*******-'+e.cnic.slice(-1))}<td>${esc(e.ph)}<td>${esc(e.city)}<td>${esc(e.dept)}<td><span class=tag>${esc(e.type)}</span>${adm?'<td>'+pkr(e.basic):''}</tr>`).join('')}</table><div class=pg><button class="btn g" ${pgE?'':'disabled'} onclick="pgE--;draw()">Previous</button>Page ${pgE+1} of ${pages}<button class="btn g" ${pgE<pages-1?'':'disabled'} onclick="pgE++;draw()">Next</button></div></div>`}
+init();
+</script></body></html>
